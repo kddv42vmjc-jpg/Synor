@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentation</title>
+    python -m http.server 8000
+
+    <style>
+        /* Grundlegende Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f0f8ff; /* Heller, freundlicher Hintergrund (Alice Blue) */
+            color: #333; /* Dunklere Schrift für bessere Lesbarkeit */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero-Bereich für Intro */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* Abstand zwischen Buchstaben */
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: gentleLetterIntro 2s ease-out forwards;
+        }
+
+        /* Jeder Buchstabe kommt sanft von unten */
+        .hero h1 span:nth-child(1) { animation-delay: 0s; }
+        .hero h1 span:nth-child(2) { animation-delay: 0.2s; }
+        .hero h1 span:nth-child(3) { animation-delay: 0.4s; }
+        .hero h1 span:nth-child(4) { animation-delay: 0.6s; }
+        .hero h1 span:nth-child(5) { animation-delay: 0.8s; }
+        .hero h1 span:nth-child(6) { animation-delay: 1s; }
+        .hero h1 span:nth-child(7) { animation-delay: 1.2s; }
+        .hero h1 span:nth-child(8) { animation-delay: 1.4s; }
+        .hero h1 span:nth-child(9) { animation-delay: 1.6s; }
+        .hero h1 span:nth-child(10) { animation-delay: 1.8s; }
+        .hero h1 span:nth-child(11) { animation-delay: 2s; }
+        .hero h1 span:nth-child(12) { animation-delay: 2.2s; }
+
+        @keyframes gentleLetterIntro {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 2rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: gentleWelcome 3s ease-out 2.5s forwards;
+            color: #2196f3; /* Freundliches Blau */
+        }
+
+        /* Sanfte Animation für Willkommen-Text */
+        @keyframes gentleWelcome {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dokumentationsbereich */
+        .documentation {
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Hintergrund-Partikel: Kleine blaue Bälle, die sanft schweben */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #2196f3; /* Blau */
+            border-radius: 50%;
+            animation: gentleFloat 10s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        .particle:nth-child(odd) {
+            animation-duration: 8s;
+        }
+
+        .particle:nth-child(even) {
+            animation-duration: 12s;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(100vh);
+            }
+            50% {
+                transform: translateY(-50px);
+            }
+        }
+
+        .section {
+            margin-bottom: 100px; /* Etwas weniger Platz zwischen Abschnitten */
+            border-left: 5px solid #2196f3; /* Linker Rand in freundlichem Blau */
+            padding-left: 20px;
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.2); /* Sanfter Schatten */
+            position: relative;
+        }
+
+        /* Sanfte Balken links und rechts */
+        .section::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 0;
+            width: 15px;
+            height: 100%;
+            background-color: #81d4fa; /* Helleres Blau */
+            z-index: -1;
+        }
+
+        .section::after {
+            content: '';
+            position: absolute;
+            right: -25px;
+            top: 0;
+            width: 15px;
+            height: 100%;
+            background-color: #81d4fa; /* Helleres Blau */
+            z-index: -1;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2196f3; /* Freundliches Blau */
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #81d4fa, #2196f3); /* Sanfter Gradient */
+        }
+
+        .section p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Spezifisch für Abschnitt 1,2,3,4: Keine Animation für die Titel */
+        #section1 h2,
+        #section2 h2,
+        #section3 h2,
+        #section4 h2 {
+            animation: none;
+            transform: none;
+        }
+
+        /* Sanfte Effekte für Highlights */
+        .highlight {
+            background: linear-gradient(45deg, #81d4fa, #2196f3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gentlePulse 3s infinite alternate;
+        }
+
+        @keyframes gentlePulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* Scroll-Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            color: #2196f3;
+            animation: gentleBounce 2s infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-2px);
+            }
+        }
+
+        /* Bilder-Button: Erscheint beim Scrollen */
+        .bilder-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+
+        .bilder-button.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .bilder-button:hover {
+            background-color: #1976d2;
+        }
+
+        /* Responsivität für iPhone und kleine Bildschirme */
+        @media (max-width: 768px) {
+            .section::before,
+            .section::after {
+                display: none;
+            }
+            .section {
+                padding-left: 10px;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.5rem;
+            }
+            .section h2 {
+                font-size: 2rem;
+            }
+            .section p {
+                font-size: 1rem;
+            }
+            .bilder-button {
+                bottom: 10px;
+                right: 10px;
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>
+            <span>D</span><span>o</span><span>k</span><span>u</span><span>m</span><span>e</span><span>n</span><span>t</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
+        </h1>
+        <p>Willkommen zu unserer Dokumentation</p>
+        <div class="scroll-indicator">Scroll runter für mehr</div>
+    </div>
+
+    <div class="documentation">
+        <!-- Hintergrund-Partikel: 20 kleine blaue Bälle, die sanft schweben -->
+        <div class="particle" style="left: 5%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 10%; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 15%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 35%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 3.5s;"></div>
+        <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 4.5s;"></div>
+        <div class="particle" style="left: 55%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5.5s;"></div>
+        <div class="particle" style="left: 65%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 6.5s;"></div>
+        <div class="particle" style="left: 75%; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 7.5s;"></div>
+        <div class="particle" style="left: 85%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 8.5s;"></div>
+        <div class="particle" style="left: 95%; animation-delay: 9s;"></div>
+        <div class="particle" style="left: 100%; animation-delay: 9.5s;"></div>
+
+        <section class="section" id="section1">
+            <h2 class="highlight">Abschnitt 1: Einführung</h2>
+            <p>Dies ist der erste Abschnitt deiner Dokumentation. Hier kommt der text wo wir auf die idee gekommen sind für unser projekt </p>
+            <p>oben war der titel hier kommt die doku nicht all zu lange aber schonmall so wie wir auf die idee gekommen sind und dann die planung wer macht was welcher teil gehört wem und wie waren unsere ersten gedanken zu unserem Endresultat</p>
+        </section>
+
+        <section class="section" id="section2">
+            <h2 class="highlight">Abschnitt 2: Details</h2>
+            <p>Hier kommt der titel nr zwei hier kommt wie wir gestartet haben ob es probleme gab ob wir alles verändert haben oder gleich wie wirs es geplant haben</p>
+            <p>hier kommt ein mittellanger text wo unsere abreitschritie sind wer was gemacht hat und wie wir uns einigen wen mal jemand eine andere meinungungen gehabt haben
+            quellenangaben wenn wir welche benutzt haben und was wir sonst noch so gemacht haben.
+            hier kommen auch noch ein paar bilder rein von unserem projekt
+            und wie wir es umgesetzt haben
+            </p>
+        </section>
+
+        <section class="section" id="section3">
+            <h2 class="highlight">Abschnitt 3: Fortsetzung</h2>
+            <p> hier kommt der dritte abschnitt mit weiteren details über unser projekt hier geht es um details die wir noch nicht erwähnt haben und wie wir das ganze umgesetzt haben.<p>
+            <p> hier kommt der grösste text rein hier kommen alle wichtigen sachen rein die wir gemacht haben und wie wir das ganze umgesetzt haben.
+            hier kommen auch noch ein paar bilder rein von unserem projekt
+            und wie wir es umgesetzt haben
+            hier kommen auch noch andere ideen die wir hatten aber dann nicht umgesetzt haben.
+            </p>
+        
+        </section>
+
+        <section class="section" id="section4">
+            <h2 class="highlight">Abschnitt 4: Schluss</h2>
+            <p> hier ist der letze abschnitt hier kommen bedanken and lehrer die und tipps ideen gegeben haben und wer uns noch geholfen hat
+            <p>hier schreibe ich weniger als bei 2 abschnitt hier kommt noch eine reflexion rein wie wir das ganze erlebt haben und was wir besser machen könnten
+            und was wir gelernt haben während dem projekt
+            hier schreiben ich auch noch rein das wir das projekt witerführen könne für unser abschluss projekt und was wir noch verbessern werden und was wegen der zeit nicht umgesetzt haben.
+
+            ingesamt werden es ca 4-5 seiten von word hinzugefügt und das designe wird auch noch geändert aber von stativ her bleibt es so wie es is also von den farben und bisschen von der aninamation das noch bleiben wird und wir da noch ein paar sachen hinzufügen werden.
+            
+            </p>
+        </section>
+
+        <section class="section" id="section5">
+            <h2 class="highlight">Abschnitt 5: Quellen</h2>
+            <p>Hier kommen alle quellen rein die wir benutzt haben für unser projekt und die dokumentation
+            </p>Hier kommt der nexte text rein 
+        </section>
+
+        <section class="section" id="section6">
+            <h2 class="highlight">Abschnitt 6: Anhang</h2>
+            <p>Hier kommen alle anhänge rein die wir benutzt haben für unser projekt und die dokumentation
+            </p>
+        </section>
+    
+        <section class="section" id="section7">
+            <h2 class="highlight">Abschnitt 7: Titel 7</h2>
+            <p> hier kommmt der nexte abshcnitts text rein und hier wird 7/10 heist kommen noch 3</p>
+        </section>
+
+        <section class="section" id="section8">
+            <h2 class="highlight">Abschnitt 8: Titel 8</h2>
+            <p> hier kommmt der nexte abshcnitts text rein und hier wird 8/10 heist kommen noch 2</p>
+        </section>
+
+        <section class="section" id="section9">
+            <h2 class="highlight">Abschnitt 9: Titel 9</h2>
+            <p>hier kommt der nexte abschnitt text rein und hier wird 9/10 heist kommt noch 1</p>
+        </section>
+
+        <section class="section" id="section10">
+            <h2 class="highlight">Abschnitt 10: Titel 10</h2>
+            <p> hier kommmt der letzte abshcnitts text rein und hier wird 10/10 heist das war der letzte abschnitt</p>  
+        </section>
+        
+
+
+    <!-- Bilder-Button -->
+    <a href="bilder.html" class="bilder-button">Bilder</a>
+
+    <script>
+        // JavaScript für den Bilder-Button: Erscheint beim Scrollen
+        window.addEventListener('scroll', function() {
+            const button = document.querySelector('.bilder-button');
+            if (window.scrollY > 200) { // Erscheint nach 200px Scrollen
+                button.classList.add('show');
+            } else {
+                button.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

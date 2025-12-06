@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilder</title>
+    <style>
+        /* Grundlegende Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f0f8ff; /* Heller, freundlicher Hintergrund (Alice Blue) */
+            color: #333; /* Dunklere Schrift für bessere Lesbarkeit */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero-Bereich für Intro */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* Abstand zwischen Buchstaben */
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: gentleLetterIntro 2s ease-out forwards;
+        }
+
+        /* Jeder Buchstabe kommt sanft von unten */
+        .hero h1 span:nth-child(1) { animation-delay: 0s; }
+        .hero h1 span:nth-child(2) { animation-delay: 0.2s; }
+        .hero h1 span:nth-child(3) { animation-delay: 0.4s; }
+        .hero h1 span:nth-child(4) { animation-delay: 0.6s; }
+        .hero h1 span:nth-child(5) { animation-delay: 0.8s; }
+        .hero h1 span:nth-child(6) { animation-delay: 1s; }
+
+        @keyframes gentleLetterIntro {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 2rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: gentleWelcome 3s ease-out 2.5s forwards;
+            color: #2196f3; /* Freundliches Blau */
+        }
+
+        /* Sanfte Animation für Willkommen-Text */
+        @keyframes gentleWelcome {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dokumentationsbereich */
+        .documentation {
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Hintergrund-Partikel: Kleine blaue Bälle, die sanft schweben */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #2196f3; /* Blau */
+            border-radius: 50%;
+            animation: gentleFloat 10s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        .particle:nth-child(odd) {
+            animation-duration: 8s;
+        }
+
+        .particle:nth-child(even) {
+            animation-duration: 12s;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(100vh);
+            }
+            50% {
+                transform: translateY(-50px);
+            }
+        }
+
+        .section {
+            margin-bottom: 100px; /* Etwas weniger Platz zwischen Abschnitten */
+            position: relative;
+        }
+
+        .section h2 {
+            display: none; /* Text in den Abschnitten (h2-Titel) ausblenden */
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #2196f3;
+        }
+
+        /* Bilder-Container */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .image-gallery img {
+            width: 300px; /* Feste Breite für gleiche Größe */
+            height: 200px; /* Feste Höhe für gleiche Größe */
+            object-fit: cover; /* Bilder werden beschnitten, um in die Box zu passen, ohne Verzerrung */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            pointer-events: none; /* Bilder nicht klickbar machen */
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scroll-Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            color: #2196f3;
+            animation: gentleBounce 2s infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-2px);
+            }
+        }
+
+        /* Zurück-Button */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #1976d2;
+        }
+
+        /* Text über den Bildern */
+        .intro-text {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            color: #555;
+        }
+
+        /* Responsivität für iPhone und kleine Bildschirme (Handy) */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.5rem;
+            }
+            .image-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .image-gallery img {
+                width: 90%; /* Auf Mobilgeräten breiter machen, aber gleich groß halten */
+                max-width: 300px; /* Maximale Breite begrenzen */
+            }
+            .back-button {
+                top: 10px;
+                left: 10px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            .intro-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <!-- Zurück-Button mit Lucide Icon -->
+        <button class="back-button" onclick="history.back()">
+            <i data-lucide="arrow-left"></i>
+            Zurück
+        </button>
+        <h1>
+            <span>B</span><span>i</span><span>l</span><span>d</span><span>e</span><span>r</span>
+        </h1>
+        <p>Willkommen zu unseren Bildern</p>
+        <div class="scroll-indicator">Scroll runter für mehr</div>
+    </div>
+
+    <div class="documentation">
+        <!-- Hintergrund-Partikel: 20 kleine blaue Bälle, die sanft schweben -->
+        <div class="particle" style="left: 5%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 10%; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 15%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 35%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 3.5s;"></div>
+        <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 4.5s;"></div>
+        <div class="particle" style="left: 55%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5.5s;"></div>
+        <div class="particle" style="left: 65%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 6.5s;"></div>
+        <div class="particle" style="left: 75%; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 7.5s;"></div>
+        <div class="particle" style="left: 85%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 8.5s;"></div>
+        <div class="particle" style="left: 95%; animation-delay: 9s;"></div>
+        <div class="particle" style="left: 100%; animation-delay: 9.5s;"></div>
+
+        <div class="intro-text">
+            Hier sieht du ein paar bilder von unserem Projekt
+            </div>
+
+        <section class="section" id="section1">
+            <h2>1 Abschnitt</h2>
+            <div class="image-gallery">
+                <img src="bild_1.png" alt="Bild_1">
+                <img src="Bild_1.1.png" alt="Bild_1.1">
+                <img src="Bild_1.2.png" alt="Bild_1.2">
+            </div>
+        </section>
+
+        <section class="section" id="section2">
+            <h2>2 Abschnitt</h2>
+            <div class="image-gallery">
+                <img src="Bild_2.png" alt="Bild_2">
+                <img src="Bild_2.1.png" alt="Bild_2.1">
+                <img src="Bild_2.2.png" alt="Bild_2.2">
+            </div>
+        </section>
+
+        <section class="section" id="section3">
+            <h2>3 Abschnitt</h2>
+            <div class="image-gallery">
+                <img src="Bild_3.png" alt="Bild_3">
+                <img src="Bild_3.1.png" alt="Bild_3.1">
+                <img src="Bild_3.2.png" alt="Bild_3.2">
+            </div>
+        </section>
+
+        <section class="section" id="section4">
+            <h2>4 Abschnitt</h2>
+            <div class="image-gallery">
+                <img src="Bild_4.png" alt="Bild_4">
+                <img src="Bild_4.1.png" alt="Bild_4.1">
+                <img src="Bild_4.2.png" alt="Bild_4.2">
+            </div>
+        </section>
+    </div>
+
+    <!-- Lucide Icons Script -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        // Lucide Icons initialisieren
+        lucide.createIcons();
+    </script>
+</body>
+</html>
